@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizVibe - Frontend Mastery</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for modern UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ================= HEADER SECTION ================= -->
+    <header class="app-header">
+        <div class="logo-container" id="headerLogo">
+            <span class="logo-text">QuizVibe</span>
+        </div>
+        <div class="header-actions">
+            <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="authNavBtn" class="btn btn-secondary">Sign In</button>
+            <!-- Dynamic Initial Circle Display -->
+            <div id="userProfileIcon" class="user-profile-avatar hidden">
+                <span id="userInitialText"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER FOR PAGES ================= -->
+    <main class="app-container">
+
+        <!-- PAGE 1: LANDING SCREEN -->
+        <section id="landingPage" class="page-view active">
+            <div class="hero-layout">
+                <div class="hero-left">
+                    <span class="challenge-badge">
+                        <i class="fa-solid fa-award"></i> Daily Challenge
+                    </span>
+                    <h1 class="hero-title">Frontend Development <br><span class="accent-text">Mastery</span></h1>
+                    <p class="hero-desc">
+                        Test your knowledge of React, modern CSS, and advanced JavaScript concepts. Are you ready to prove your skills?
+                    </p>
+                    <div class="meta-tags-container">
+                        <span class="meta-tag"><i class="fa-solid fa-list-check"></i> 10 Questions</span>
+                        <span class="meta-tag"><i class="fa-solid fa-clock"></i> 15 Mins</span>
+                        <span class="meta-tag"><i class="fa-solid fa-chart-line"></i> Intermediate</span>
+                    </div>
+                    <button id="startQuizBtn" class="btn btn-primary btn-large">Start Quiz Now</button>
+                </div>
+                <div class="hero-right">
+                    <div class="image-box-wrapper">
+                        <img src="images/quiz.png" alt="" class="hero-fluid-img"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: AUTHENTICATION / SIGN-IN SCREEN -->
+        <section id="authPage" class="page-view hidden">
+            <div class="auth-card-container">
+                <h2 class="auth-card-title">Create Account</h2>
+                <p class="auth-card-subtitle">Sign up to unlock and evaluate your skills</p>
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="userNameInput">Full Name</label>
+                        <input type="text" id="userNameInput" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmailInput">Email Address</label>
+                        <input type="email" id="userEmailInput" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="userPasswordInput">Password</label>
+                        <input type="password" id="userPasswordInput" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- PAGE 3: ACTIVE QUIZ EXAM SCREEN WITH LIVE RESULTS -->
+        <section id="quizPage" class="page-view hidden">
+            <div class="quiz-exam-wrapper">
+                <div class="quiz-progress-header">
+                    <span id="questionProgressText" class="progress-indicator-text">QUESTION 1 OF 10</span>
+                    <span id="quizTimerClock" class="timer-countdown-text">Time: 15:00</span>
+                </div>
+                
+                <div class="progress-bar-track">
+                    <div id="quizProgressBarFill" class="progress-bar-fill" style="width: 10%;"></div>
+                </div>
+
+                <div class="question-container-box">
+                    <h2 id="quizQuestionText" class="exam-question-heading">Loading question...</h2>
+                </div>
+
+                <div id="quizOptionsGrid" class="options-layout-grid">
+                    <!-- Dynamic choices injected here -->
+                </div>
+
+                <div class="quiz-actions-footer">
+                    <button id="nextQuestionBtn" class="btn btn-primary" disabled>Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: PERFORMANCE EVALUATION DASHBOARD (STREAMLINED) -->
+        <section id="performancePage" class="page-view hidden">
+            <div class="performance-summary-layout">
+                <div class="status-message-banner">
+                    <h2 id="performanceGreeting" class="status-heading">Excellent Performance!</h2>
+                    <p class="status-subtext">You've mastered this topic. Keep up the great work.</p>
+                </div>
+
+                <div class="center-score-layout">
+                    <div class="score-summary-card">
+                        <span class="card-metric-title">FINAL SCORE</span>
+                        <div class="percentage-display-row">
+                            <span id="scorePercentValue" class="huge-score-num">85</span><span class="percent-symbol">%</span>
+                        </div>
+                        <span id="scoreFractionValue" class="score-fraction-badge">8 / 10 Correct</span>
+                    </div>
+                </div>
+
+                <h3 class="analytics-section-title">Analytics</h3>
+                <div class="analytics-metrics-grid">
+                    <div class="metric-card">
+                        <i class="fa-solid fa-stopwatch clock-icon-color"></i>
+                        <span id="analyticTimeValue" class="metric-value-text">2:45</span>
+                        <span class="metric-label-text">Time</span>
+                    </div>
+                    <div class="metric-card">
+                        <i class="fa-solid fa-bullseye target-icon-color"></i>
+                        <span id="analyticAccuracyValue" class="metric-value-text">85%</span>
+                        <span class="metric-label-text">Accuracy</span>
+                    </div>
+                    <div class="metric-card">
+                        <i class="fa-solid fa-circle-check correct-icon-color"></i>
+                        <span id="analyticCorrectValue" class="metric-value-text">8</span>
+                        <span class="metric-label-text">Correct</span>
+                    </div>
+                    <div class="metric-card">
+                        <i class="fa-solid fa-circle-xmark incorrect-icon-color"></i>
+                        <span id="analyticIncorrectValue" class="metric-value-text">2</span>
+                        <span class="metric-label-text">Incorrect</span>
+                    </div>
+                </div>
+
+                <div class="performance-actions-row">
+                    <button id="performanceHomeBtn" class="btn btn-secondary"><i class="fa-solid fa-house"></i> Go to Home</button>
+                    <button id="retakeQuizBtn" class="btn btn-primary"><i class="fa-solid fa-rotate-right"></i> Retake Quiz</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MINIMAL FOOTER ================= -->
+    <footer class="app-footer">
+        <p>&copy; 2026 QuizVibe Assessment Panel. Optimized for Frontend Academic Curriculums.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
